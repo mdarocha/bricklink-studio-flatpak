@@ -51,4 +51,3 @@ jobs:
           BRANCH: update/studio-${{ steps.upstream.outputs.version }}
         run: |
           gh workflow run build.yml --ref "$BRANCH"
-          gh workflow run verify-lockfile.yml --ref "$BRANCH"
