@@ -118,7 +118,7 @@ modules:
       # the installer is never part of this repository or the published Flatpak repo.
       # Kept current by scripts/upstream.py (see .github/workflows/update.yml).
       - type: extra-data
-        url: https://studio.download.bricklink.info/Studio2.0/Archive/2.26.10_1/Studio+2.0.exe
-        sha256: c4dc13ba3fcd72246596dc774696c38da88f1566957d557fb4322a143126be62
-        size: 443503256
+        url: https://studio.download.bricklink.info/Studio2.0/Archive/2.26.11_1/Studio+2.0.exe
+        sha256: 5ad454a6a1149a9546bf0a19b7bfae60f9b2a872753ce078f771dd93a54596ee
+        size: 445694264
         filename: Studio+2.0.exe

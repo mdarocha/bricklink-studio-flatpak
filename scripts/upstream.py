@@ -43,14 +43,15 @@ def fetch_releases():
     with open_url(VERSION_LIST_URL) as response:
         text = response.read().decode("utf-8-sig", "replace")
 
-    # Line prefixes: "0" version, "4" date as YY.M.D.n, "1"-"3" release notes.
+    # Line prefixes: "0" or "-0" version (2.26.11_1 is listed as "-0"), "4" date as YY.M.D.n,
+    # "1"-"3" release notes.
     releases = []
     for line in text.splitlines():
         line = line.strip()
         # Entries below this marker belong to a separate, frozen release track.
         if line == "All-In-One Version":
             break
-        if m := re.fullmatch(r"0 (\S+)", line):
+        if m := re.fullmatch(r"-?0 (\S+)", line):
             releases.append([m[1], None, []])
         elif releases and releases[-1][1] is None and (m := re.fullmatch(r"4 (\d+)\.(\d+)\.(\d+)(?:\.\d+)?", line)):
             year, month, day = map(int, m.groups())
