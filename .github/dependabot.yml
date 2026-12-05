@@ -1,10 +1,23 @@
 # Dependabot also regenerates the matching .github/workflows/actions.lock entries.
 version: 2
+
+# One weekly PR for every ecosystem, so CI runs once per update round.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "07:00"
+      timezone: Europe/Warsaw
+    labels:
+      - automated
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: dependencies
+    patterns:
+      - "*"
     # gh-actions-lock also uses this as the minimum release age for new pins.
     cooldown:
-      default-days: 7
+      default-days: 5
