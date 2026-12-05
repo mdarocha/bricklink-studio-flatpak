@@ -165,6 +165,18 @@
   </content_rating>
 
   <releases>
+    <release version="2.26.11_1" date="2026-12-01">
+      <url type="details">https://www.bricklink.com/v3/studio/download.page</url>
+      <description>
+        <ul>
+          <li>Build Together is no longer available. It has been removed from every version of Studio.</li>
+          <li>Colours updated. Lavender, Nougat and Medium Nougat now look closer to the real bricks.</li>
+          <li>Downloading building instructions for imported official LEGO sets now works, especially for sets released from 2026.</li>
+          <li>On Windows, installs and updates no longer fail on PCs with strict security policies (Attack Surface Reduction).</li>
+          <li>This update includes important security fixes. All users should update to this version right away.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.26.10_1" date="2026-10-27">
       <url type="details">https://www.bricklink.com/v3/studio/download.page</url>
       <description>
