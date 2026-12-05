@@ -105,7 +105,7 @@ release it downloads the installer from
 `https://studio.download.bricklink.info/Studio2.0/Archive/<version>/Studio+2.0.exe`, measures its
 size and sha256, rewrites the manifest's extra-data entry and adds a `<release>` with BrickLink's
 release notes to the metainfo.
-It then opens a PR and starts the Build and lockfile workflows on that branch; Build installs the
+It then opens a PR and starts the Build workflow on that branch; Build installs the
 result and starts Studio. Merge when it is green; main publishes to the remote.
 
 Run it by hand from the Actions tab ("Check for Studio updates"), optionally pinning a version,
@@ -120,11 +120,10 @@ or locally with `python3 scripts/upstream.py update [--version 2.26.9_1]`.
 | Build / smoke-test | same | Runs `nix run .#smoke-test` on that repo (see below). |
 | Build / deploy | main only | Publishes the signed OSTree repo, `.flatpakrepo`, `.flatpakref`, icon, screenshot and a landing page to GitHub Pages. |
 | Check for Studio updates | Mondays, dispatch | Opens an update PR as described above. |
-| Verify actions lockfile | every push to main, PR, dispatch | Runs `gh actions-lock --verify`. |
 
 The `default` ruleset on main requires a PR with every review thread resolved, and the checks
-"Check installer URL, size and checksum", "Build Flatpak", "Install, start Studio and take a
-screenshot" and "Verify actions lockfile". Repository admins can bypass it.
+"Check installer URL, size and checksum", "Build Flatpak" and "Install, start Studio and take a
+screenshot". Repository admins can bypass it.
 
 The metainfo screenshot URL points at the screenshot the smoke test publishes, so the store listing
 shows the real app without any BrickLink images being stored in this repository. If a smoke test
@@ -157,8 +156,9 @@ consent step to complete, and `failure.png` shows where they went.
 ### Action pinning
 
 Workflows reference actions by full release tag. `.github/workflows/actions.lock` pins each one,
-including transitive dependencies, to a commit; GitHub refuses to run a workflow whose `uses:` has
-no entry there. After changing any `uses:`, regenerate it with the
+including transitive dependencies, to a commit. GitHub runs only the locked commits, rejects one
+that is no longer reachable from its tag, and the repository's "Require lockfile" Actions policy
+blocks any workflow missing from the lockfile. After changing any `uses:`, regenerate it with the
 [gh-actions-lock](https://github.com/github/gh-actions-lock) extension:
 
 ```sh
@@ -182,7 +182,7 @@ scripts/upstream.py           check / update / verify the pinned Studio version
 ci/smoke-test.sh              headless install-and-launch test with screenshot (flake app)
 ci/smoke-test/extension.js    GNOME Shell extension the smoke test drives the window through
 ci/make-site.sh               builds the GitHub Pages remote
-.github/workflows/            build.yml, update.yml, verify-lockfile.yml, actions.lock
+.github/workflows/            build.yml, update.yml, actions.lock
 ```
 
 ## Known limitations
